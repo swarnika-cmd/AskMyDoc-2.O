@@ -3,7 +3,9 @@
   <p align="center">
     <strong>A FastAPI app that answers questions from uploaded documents using LangChain, ChromaDB, all-MiniLM-L6-v2 embeddings, and Ollama (local) or Groq (hosted) as the LLM.</strong>
   </p>
-
+  <p align="center">
+    <a href="https://askmydoc-2-o.onrender.com/"><strong>🚀 Try Live Demo</strong></a>
+  </p>
   <br />
   <img src="public/demo_screenshot.png" alt="AskMyDoc UI Screenshot" width="100%" style="border-radius: 12px; border: 1px solid #e2ddd4; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
 </div>
