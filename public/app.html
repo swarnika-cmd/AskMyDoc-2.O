@@ -340,22 +340,35 @@ async function handleUpload(file) {
 
   try {
     const res = await fetch('/api/upload', { method: 'POST', body: formData });
-    const data = await res.json();
+    let data = null;
+    try {
+      data = await res.json();
+    } catch (_) {
+      // Non-JSON response (e.g. 502 Bad Gateway HTML)
+    }
+
     if (res.ok) {
-      documents[docId].status = 'ready';
-      updateDocStatus(docId, 'ready');
-      setActiveDoc(docId);
+      if (documents[docId]) {
+        documents[docId].status = 'ready';
+        updateDocStatus(docId, 'ready');
+        setActiveDoc(docId);
+      }
       addAIMessage(`Source saved. I've read <strong>${file.name}</strong> and am ready for your questions.`);
       if (emptyState?.parentNode) emptyState.remove();
       showToast('Document ready — start asking questions');
     } else {
-      documents[docId].status = 'error';
-      updateDocStatus(docId, 'error');
-      showToast('Upload failed: ' + (data.error || 'Unknown error'));
+      if (documents[docId]) {
+        documents[docId].status = 'error';
+        updateDocStatus(docId, 'error');
+      }
+      const msg = (data && (data.detail || data.error)) || `Server error (HTTP ${res.status})`;
+      showToast('Upload failed: ' + msg);
     }
   } catch (err) {
-    documents[docId].status = 'error';
-    updateDocStatus(docId, 'error');
+    if (documents[docId]) {
+      documents[docId].status = 'error';
+      updateDocStatus(docId, 'error');
+    }
     showToast('Upload failed. Is the server running?');
   }
 }
